@@ -1,0 +1,122 @@
+/* VOICE: diário pessoal de quem ama comer fora; feminino, elegante, leve, com um toque de bistrô.
+   IDEA: um cardápio de bistrô parisiense: papel creme, toalha xadrez azul, tinta vinho.
+   PICTURE: a lista de pratos e lugares, com fotos grandes em cantos arredondados e estrelas vinho.
+   COLOUR and TYPE: creme f6f0ea, vinho 720808 e a10728, rosa fec6d3 e f6e6e5, azul bad4ed e dae9f7. Bodoni Moda nos títulos, Poppins Light no texto, DM Sans nos botões, Pinyon Script de detalhe.
+   LAYOUT: uma coluna de até 640px, faixa xadrez no topo, abas fixas embaixo, telas que entram uma sobre a outra. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f6f0ea,#2a0b0c);--panel:light-dark(#f6e6e5,#3a1315);--ink:light-dark(#4a0a0b,#f6f0ea);
+  --muted:light-dark(#8a5a5c,#d9b8ba);--line:light-dark(#ecd6d4,#552024);--red:light-dark(#a10728,#fec6d3);
+  --wine:light-dark(#720808,#fec6d3);--red-ink:light-dark(#f6f0ea,#2a0b0c);--pink:#fec6d3;--blue:#bad4ed;--sky:#dae9f7;
+  --mustard:light-dark(#a10728,#fec6d3);--off:light-dark(#ecd2d1,#5a2a2d);
+  --yes:light-dark(#720808,#2a0b0c);--yes-bg:#fec6d3;
+  --no:light-dark(#f6f0ea,#f6f0ea);--no-bg:light-dark(#720808,#a10728);
+  --maybe:light-dark(#2f4d6b,#1d3550);--maybe-bg:light-dark(#dae9f7,#bad4ed)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+b,strong,.item .t,.field>span{font-weight:500}
+h1,h2,.brand{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;color:var(--red)}
+h1{font-size:clamp(32px,7vw,42px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2{font-size:21px;margin:0 0 10px}
+[hidden]{display:none!important}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 110px}
+.top{background:#5e1a17;border-radius:28px;margin:max(12px,env(safe-area-inset-top)) 0 22px;padding:12px 6px 10px}
+.top .art{display:block;width:min(290px,76vw);height:auto;margin:0 auto;overflow:visible}
+.brand{position:relative;line-height:1;color:#fec6d3}
+.brand .de{display:block;font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(26px,7vw,32px);line-height:.95;color:#fec6d3}
+.brand .yum{display:block;font-family:"Mr Dafoe",Yellowtail,cursive;font-size:clamp(78px,22vw,104px);line-height:1.15;color:#f2a7bd;-webkit-text-stroke:2px #f2a7bd;transform:rotate(-8deg);padding:0 .18em .12em .06em}
+.top .small{position:relative;display:block;margin-top:10px;font-family:"DM Sans",sans-serif;font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:#fec6d3;opacity:.9}
+body.inner .top{padding:6px 6px 4px}body.inner .top .art{width:200px}
+
+body.inner .brand .de,body.inner .top .small{display:none}
+/* sugestões */
+.sug{background:var(--panel);border-radius:26px;padding:18px;margin:0 0 26px}
+.mapart{display:block;width:100%;height:auto;border-radius:18px;margin:12px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--bg);border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font:600 14px "DM Sans",sans-serif}
+.chip i{width:12px;height:12px;border-radius:50%;flex:none}
+.plus{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:var(--red);color:var(--red-ink);font:400 24px/1 "DM Sans",sans-serif;display:grid;place-items:center;cursor:pointer;padding:0 0 2px}
+.rk{flex:none;width:26px;text-align:center;font:500 22px "Bodoni Moda",Georgia,serif;color:var(--muted)}
+.rk.top3{color:var(--red);font-size:28px}
+.chip.on{background:var(--wine);border-color:var(--wine);color:var(--red-ink)}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.choice .btn{min-height:54px;font-size:16px}
+.hits{margin:-6px 0 14px;display:flex;flex-direction:column;gap:6px}
+.hits button{text-align:left;background:var(--panel);border:0;border-radius:12px;padding:10px 14px;font:inherit;color:inherit;cursor:pointer}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.col h2{font-size:clamp(20px,5.5vw,26px);margin:0 0 10px;padding-bottom:8px;border-bottom:1.5px solid var(--line)}
+.col h2 .small{font:600 13px "DM Sans",sans-serif}
+.mini{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;background:var(--panel);border:0;border-radius:18px;padding:10px;margin:0 0 10px;color:inherit;font:inherit;cursor:pointer}
+.mini img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-bottom:4px;background:var(--pink)}
+.mini .t{font-weight:500;line-height:1.25;overflow-wrap:anywhere}
+.mini .st{font-size:13px}
+.mini .small{font-size:12.5px;line-height:1.3;overflow-wrap:anywhere}
+.col .btn.small{min-height:40px;padding:0 14px;font-size:14px}
+.wish{margin-top:16px}
+.wish .small{font-family:"DM Sans",sans-serif;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:var(--wine)}
+.dish-name{font-family:"Courier Prime",monospace;font-style:italic;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 15px "DM Sans",sans-serif;cursor:pointer}
+.btn.red{background:var(--red);border-color:var(--red);color:var(--red-ink)}
+.btn.ghost{border-color:transparent;padding:0 8px}
+.btn.danger{color:var(--red);border-color:var(--line)}
+.btn.full{width:100%}
+.btn:disabled{opacity:.5}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,.seg button:focus-visible,.stars button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input[type=text],input[type=search],textarea{width:100%;font:300 16px Poppins,sans-serif;color:var(--ink);background:light-dark(#fffaf6,#2a0b0c);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+textarea{min-height:92px;resize:vertical}
+.field{display:block;margin:16px 0}.field>span{display:block;font-weight:600;margin-bottom:6px}
+.muted{color:var(--muted)}.small{font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.spread{justify-content:space-between}
+.card{background:var(--panel);border-radius:22px;padding:18px;margin:14px 0}
+.empty{text-align:center;color:var(--muted);padding:40px 12px}
+/* estrelas */
+.stars{display:inline-flex;gap:2px}
+.stars button{background:none;border:0;padding:2px 3px;font-size:34px;line-height:1;color:var(--off);cursor:pointer;min-width:44px;min-height:44px}
+.stars button.on{color:var(--mustard)}
+.st{color:var(--mustard);letter-spacing:1px;white-space:nowrap}.st i{font-style:normal;color:var(--off)}
+/* escolha */
+.seg{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{flex:1;min-height:44px;border:0;background:none;color:var(--muted);font:600 15px "DM Sans",sans-serif;cursor:pointer}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button.on{background:var(--wine);color:var(--red-ink)}
+/* listas */
+.list{list-style:none;margin:0;padding:0}
+.item{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 2px;color:inherit;font:inherit;cursor:pointer}
+.item .grow{flex:1}
+.item .t{font-weight:600;font-size:17px}
+.item .s{color:var(--muted);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph{width:76px;height:76px;border-radius:22px;object-fit:cover;flex:none;background:var(--pink);display:grid;place-items:center;color:#720808;font:600 11px "DM Sans",sans-serif;text-align:center;padding:4px}
+.score{font-family:"Bodoni Moda",serif;font-weight:600;font-size:26px;min-width:56px;text-align:right;color:var(--red)}
+.score small{display:block;font:600 10px "DM Sans",sans-serif;color:var(--muted);letter-spacing:.04em}
+.badge{display:inline-block;font:600 12.5px "DM Sans",sans-serif;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.b-sim{background:var(--yes-bg);color:var(--yes)}.b-nao{background:var(--no-bg);color:var(--no)}.b-talvez{background:var(--maybe-bg);color:var(--maybe)}
+/* resumo do restaurante */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:14px 0}
+.duo .card{margin:0}
+.big{font-family:"Bodoni Moda",serif;font-weight:600;font-size:clamp(34px,9vw,44px);line-height:1;color:var(--red)}
+.photo{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:4/3;border:2px dashed var(--blue);border-radius:26px;overflow:hidden;color:var(--muted);font-weight:500;cursor:pointer;background:var(--sky);color:#2f4d6b}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.hero{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block;background:var(--panel)}
+/* abas */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0)}
+.tabs a{flex:1;max-width:200px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px 12px;color:var(--muted);text-decoration:none;font:600 13px "DM Sans",sans-serif}
+.tabs a svg{width:24px;height:24px}
+.tabs a.on{color:var(--red)}
+/* aviso e confirmação */
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:15px;max-width:calc(100% - 32px);text-align:center}
+.veil{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);display:grid;place-items:end center;padding:16px}
+.sheet{background:var(--bg);border-radius:20px;padding:20px;width:100%;max-width:480px;max-height:85vh;overflow:auto;margin-bottom:env(safe-area-inset-bottom,0)}
+.note{background:var(--maybe-bg);color:var(--ink);border-radius:12px;padding:12px 14px;font-size:14px;margin:12px 0}
+@media (prefers-reduced-motion:no-preference){.screen{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+/* mapa do Google (só na versão do GitHub) */
+.mapslot{border-radius:18px;overflow:hidden;background:var(--sky)}
+.gmap{width:100%;height:260px}
+.maprow{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}
+.mapcard{margin-top:10px;background:var(--bg);padding:14px 16px;border-radius:16px}
+.pin{position:relative;min-width:26px;height:26px;padding:0 6px;border-radius:999px;background:var(--c);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);display:grid;place-items:center;transform:translateY(-6px)}
+.pin::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-5px;border:5px solid transparent;border-top:6px solid var(--c)}
+.pin b{font:600 12px "DM Sans",sans-serif;color:#fff}
+.me-dot{width:16px;height:16px;border-radius:50%;background:#4285f4;border:3px solid #fff;box-shadow:0 0 0 6px rgba(66,133,244,.25)}
+#gnote a{color:var(--red)}
+.btn.small{min-height:40px;padding:0 14px;font-size:14px}
