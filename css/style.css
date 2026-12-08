@@ -20,6 +20,7 @@ h1{font-size:clamp(32px,7vw,42px);line-height:1.05;margin:0 0 6px;text-wrap:bala
 h2{font-size:21px;margin:0 0 10px}
 [hidden]{display:none!important}
 .wrap{max-width:640px;margin:0 auto;padding:0 16px 110px}
+.credit{text-align:center;font-size:12px;line-height:1.6;color:var(--muted);margin:32px 0 0}
 .top{background:#5e1a17;border-radius:28px;margin:max(12px,env(safe-area-inset-top)) 0 22px;padding:12px 6px 10px}
 .top .art{display:block;width:min(290px,76vw);height:auto;margin:0 auto;overflow:visible}
 .brand{position:relative;line-height:1;color:#fec6d3}

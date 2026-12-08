@@ -1,9 +1,9 @@
 // Deixa o app abrir mesmo sem internet.
 // Estratégia: tenta a internet primeiro (para pegar a versão nova) e,
 // se não der, usa a cópia guardada. Arquivos do Google não passam por aqui.
-const CACHE = 'dejafood-v4';
+const CACHE = 'dejafood-v5';
 const FILES = [
-  './', 'index.html', 'css/style.css?v=4', 'js/app.js?v=4', 'js/store.js', 'js/maps.js',
+  './', 'index.html', 'css/style.css?v=5', 'js/app.js?v=5', 'js/store.js', 'js/maps.js',
   'manifest.webmanifest', 'icons/icon-180.png', 'icons/dejafood-titulo.png', 'icons/icon-192.png', 'icons/icon-512.png',
 ];
 
