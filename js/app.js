@@ -138,10 +138,27 @@ function pickList(cur){
 }
 
 // Top: ranking dos melhores pratos. Ordem: nota, depois "pediria de novo", depois o mais recente.
-function topView(){
+function ranking(){
   const ORDER = {sim: 0, talvez: 1, nao: 3};
-  const ds = S.dishes.filter(d => d.rating && rest(d.restaurantId))
+  return S.dishes.filter(d => d.rating && rest(d.restaurantId))
     .sort((a, b) => b.rating - a.rating || (ORDER[a.again] ?? 2) - (ORDER[b.again] ?? 2) || b.date.localeCompare(a.date));
+}
+// Top 3 na tela inicial, em três cartões lado a lado.
+function top3(){
+  const ds = ranking().slice(0, 3);
+  return `<section class="top3box">
+    <div class="row spread"><h2 style="margin:0">Top 3 pratos</h2>${ds.length ? '<button class="btn ghost small" data-go="top">Ver todos ›</button>' : ''}</div>
+    ${ds.length ? `<ol class="t3">${ds.map((d, i) => `<li><button data-r="${esc(d.restaurantId)}">
+      <span class="rk top3">${i + 1}</span>
+      ${d.photoId ? `<img class="ph" src="${imgUrl(d.photoId)}" alt="" loading="lazy">` : '<span class="ph">sem foto</span>'}
+      <span class="grow"><span class="t dish-name">${esc(d.name)}</span>
+        <span class="s">${esc(rest(d.restaurantId).name)}</span>${stars(d.rating)}</span>
+    </button></li>`).join('')}</ol>`
+    : '<p class="small muted" style="margin:8px 0 0">Quando você der nota aos pratos, os 3 melhores aparecem aqui.</p>'}
+  </section>`;
+}
+function topView(){
+  const ds = ranking();
   main.innerHTML = `<section class="screen">
     <h1>Top pratos</h1>
     <p class="muted small" style="margin:0 0 14px">Os melhores pratos que já comi, do mais bem avaliado para baixo.</p>
@@ -158,7 +175,7 @@ function topView(){
   main.onclick = e => { const b = e.target.closest('[data-id]'); if (b) go('dish', {restId: b.dataset.r, dishId: b.dataset.id, from: 'top'}); };
 }
 
-// Tela inicial: sugestões e, embaixo, duas colunas (Onde fui | Quero ir).
+// Tela inicial: Top 3 e, embaixo, duas colunas (Onde fui | Quero ir).
 function home(){
   const last = r => dishesOf(r.id)[0]?.date || r.updatedAt || r.createdAt;
   const fui = S.rests.filter(r => r.status === 'fui').sort((a, b) => last(b).localeCompare(last(a)));
@@ -177,15 +194,16 @@ function home(){
     <h2 class="row spread"><span>${title} <span class="small muted">${items.length || ''}</span></span><button class="plus" data-add="${status}" aria-label="Adicionar em ${title}">+</button></h2>
     ${items.length ? items.map(card).join('') : `<p class="small muted">${empty}</p>`}
   </div>`;
-  main.innerHTML = `<section class="screen">${suggestions()}
+  main.innerHTML = `<section class="screen">${top3()}
     <div class="cols" id="items">
       ${col('Onde fui', fui, 'Nenhum lugar anotado ainda.', 'fui')}
       ${col('Quero ir', quero, 'Nada na lista ainda.', 'quero_ir')}
     </div>
     <p style="text-align:center;margin:28px 0 0"><a class="small muted" href="#ajustes">Ajustes e cópia de segurança</a></p></section>`;
-  mountMap();
   main.onclick = e => {
-    if (e.target.closest('#map-slot, #map-card')) return;
+    if (e.target.closest('[data-go="top"]')) { go('top'); return; }
+    const r = e.target.closest('[data-r]');
+    if (r) { go('rest', {restId: r.dataset.r}); return; }
     const add = e.target.closest('[data-add]');
     if (add) { go('add', {addStatus: add.dataset.add}); return; }
     const b = e.target.closest('[data-id]');
@@ -425,12 +443,7 @@ function settingsView(){
       <p class="small muted" id="bk-info"></p>
       <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn red" id="export">Fazer cópia agora</button>
         <label class="btn">Restaurar cópia<input type="file" accept="application/json,.json" id="import" hidden></label></div></div>
-    <div class="card" style="margin-top:16px"><h2>Chave do Google Maps</h2>
-      <p class="small">Liga o mapa, as sugestões do Google ao escrever o nome e a nota do Google. A chave fica só neste aparelho.</p>
-      <label class="field"><span>Chave</span><input type="password" id="key" value="${esc(S.key || '')}" placeholder="Começa com AIza" autocomplete="off" spellcheck="false"></label>
-      <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn red" id="save-key">Salvar chave</button><button class="btn" id="show-key" type="button">Mostrar</button>
-        ${S.key ? '<button class="btn danger" id="clear-key" type="button">Remover</button>' : ''}</div></div>
-    <p class="small muted" style="margin-top:20px">Déjàfood. As notas que vêm do Google aparecem com a indicação "Nota no Google".</p>
+    <p class="small muted" style="margin-top:20px">Déjàfood.</p>
   </section>`;
   $('#back').onclick = () => go('fui');
   settings.get('lastBackup').then(d => { const el = $('#bk-info'); if (el) el.textContent = `${plural(S.rests.length, 'restaurante', 'restaurantes')}, ${plural(S.dishes.length, 'prato', 'pratos')}. ${d ? 'Última cópia: ' + fmtDate(d) + '.' : 'Nenhuma cópia feita ainda.'}`; });
@@ -455,16 +468,6 @@ function settingsView(){
     try { const n = await importAll(JSON.parse(await file.text())); toast(`Cópia restaurada: ${plural(n.r, 'restaurante', 'restaurantes')} e ${plural(n.d, 'prato', 'pratos')}`); }
     catch (err) { console.error(err); toast(err.message || 'Não consegui ler essa cópia'); }
   };
-  $('#show-key').onclick = () => { const k = $('#key'); k.type = k.type === 'password' ? 'text' : 'password'; $('#show-key').textContent = k.type === 'password' ? 'Mostrar' : 'Esconder'; };
-  $('#save-key').onclick = async () => {
-    const v = $('#key').value.trim(); if (!v) { toast('Cole a chave primeiro'); return; }
-    await settings.set('mapsKey', v); toast('Chave salva. Abrindo o mapa…');
-    setTimeout(() => { location.hash = '#fui'; location.reload(); }, 800);
-  };
-  $('#clear-key')?.addEventListener('click', async () => {
-    if (!await ask('Remover a chave do Google deste aparelho? O mapa desliga.', 'Remover')) return;
-    await settings.set('mapsKey', null); location.reload();
-  });
 }
 
 function restView(){
@@ -585,7 +588,7 @@ async function start(){
   navigator.storage?.persist?.().catch(() => {});
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   S.db = localDb; S.assets = localAssets;
-  S.key = (await settings.get('mapsKey').catch(() => null)) || null;
+  S.key = null; // Sem Google (decidido em 08/12/2026).
   gmaps.onAuthFailure(() => { toast('A chave do Google não funcionou. Confira em Ajustes.'); render(true); });
   await localAssets.loadAll().catch(e => console.error(e));
   fromHash(); render(true);

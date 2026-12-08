@@ -38,6 +38,14 @@ body.inner .brand .de,body.inner .top .small{display:none}
 .plus{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:var(--red);color:var(--red-ink);font:400 24px/1 "DM Sans",sans-serif;display:grid;place-items:center;cursor:pointer;padding:0 0 2px}
 .rk{flex:none;width:26px;text-align:center;font:500 22px "Bodoni Moda",Georgia,serif;color:var(--muted)}
 .rk.top3{color:var(--red);font-size:28px}
+.top3box{background:var(--panel);border-radius:26px;padding:16px 16px 8px;margin:0 0 26px}
+.t3{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.t3 button{position:relative;display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;background:none;border:0;padding:0 0 8px;color:inherit;font:inherit;cursor:pointer}
+.t3 .ph{width:100%;height:auto;aspect-ratio:1;border-radius:16px}
+.t3 .rk.top3{position:absolute;top:6px;left:6px;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-size:16px;line-height:26px}
+.t3 .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.25}
+.t3 .s{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t3 .st{font-size:12px}
 .chip.on{background:var(--wine);border-color:var(--wine);color:var(--red-ink)}
 .choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 .choice .btn{min-height:54px;font-size:16px}
